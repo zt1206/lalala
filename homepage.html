@@ -1,0 +1,483 @@
+{% load static %}
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <link rel="stylesheet" href="{% static 'pm/css/homepage.css' %}">
+    <meta charset="UTF-8">
+    <title>pet match</title>
+</head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>宠物信息网 - 主界面</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: "Microsoft YaHei", sans-serif;
+        }
+
+        body {
+            background-color: #f5f5f5;
+            color: #333;
+            line-height: 1.6;
+        }
+
+        .container {
+            width: 100%;
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 0 15px;
+        }
+
+        /* 顶部导航栏 */
+        header {
+            background-color: #fff;
+            box-shadow: 0 2px 10px rgba(0, 0, 0, 0.1);
+            position: sticky;
+            top: 0;
+            z-index: 1000;
+        }
+
+        .top-nav {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            padding: 15px 0;
+        }
+
+        .logo {
+            font-size: 24px;
+            font-weight: bold;
+            color: #ffb6bd;
+        }
+
+        .nav-links {
+            display: flex;
+            list-style: none;
+        }
+
+        .nav-links li {
+            margin-left: 20px;
+        }
+
+        .nav-links a {
+            text-decoration: none;
+            color: #333;
+            font-weight: 500;
+            transition: color 0.3s;
+        }
+
+        .nav-links a:hover {
+            color: #ffb6bb;
+        }
+
+        .user-actions {
+            display: flex;
+            align-items: center;
+        }
+
+        .user-actions a {
+            margin-left: 15px;
+            text-decoration: none;
+            color: #666;
+        }
+
+        .user-actions .login-btn {
+            background-color: #ffeeb6;
+            color: white;
+            padding: 8px 15px;
+            border-radius: 4px;
+        }
+
+        /* 搜索区域 */
+        .search-section {
+            background-color: #fff;
+            padding: 20px 0;
+            margin-top: 10px;
+            border-radius: 8px;
+            box-shadow: 0 2px 5px rgba(0, 0, 0, 0.05);
+        }
+
+        .search-bar {
+            display: flex;
+            justify-content: center;
+            margin-bottom: 15px;
+        }
+
+        .search-bar input {
+            width: 60%;
+            padding: 10px 15px;
+            border: 1px solid #ddd;
+            border-radius: 4px 0 0 4px;
+            outline: none;
+        }
+
+        .search-bar button {
+            background-color: #afdcf1;
+            color: white;
+            border: none;
+            padding: 10px 20px;
+            border-radius: 0 4px 4px 0;
+            cursor: pointer;
+        }
+
+        .hot-search {
+            text-align: center;
+        }
+
+        .hot-search span {
+            margin-right: 10px;
+            color: #666;
+        }
+
+        .hot-search a {
+            margin: 0 8px;
+            color: #666;
+            text-decoration: none;
+        }
+
+        .hot-search a:hover {
+            color: #ffb6bb;
+        }
+
+        /* 主导航 */
+        .main-nav {
+            background-color: #fff;
+            margin-top: 15px;
+            border-radius: 8px;
+            box-shadow: 0 2px 5px rgba(0, 0, 0, 0.05);
+        }
+
+        .main-nav ul {
+            display: flex;
+            list-style: none;
+            justify-content: space-around;
+            padding: 15px 0;
+        }
+
+        .main-nav a {
+            text-decoration: none;
+            color: #333;
+            font-weight: 500;
+            padding: 5px 10px;
+            border-radius: 4px;
+            transition: all 0.3s;
+        }
+
+        .main-nav a:hover {
+            background-color: #f0f0f0;
+            color: #afdcf1;
+        }
+
+        /* 快速导航 */
+        .quick-nav {
+            background-color: #fff;
+            margin-top: 15px;
+            border-radius: 8px;
+            box-shadow: 0 2px 5px rgba(0, 0, 0, 0.05);
+            padding: 15px;
+        }
+
+        .quick-nav-title {
+            font-size: 16px;
+            margin-bottom: 10px;
+            color: #666;
+        }
+
+        .quick-nav-items {
+            display: flex;
+            flex-wrap: wrap;
+        }
+
+        .quick-nav-items a {
+            margin-right: 20px;
+            margin-bottom: 10px;
+            text-decoration: none;
+            color: #333;
+            padding: 5px 10px;
+            border-radius: 4px;
+            transition: all 0.3s;
+        }
+
+        .quick-nav-items a:hover {
+            background-color: #f0f0f0;
+            color: #ffeeb6;
+        }
+
+        /* 主要内容区域 */
+        .main-content {
+            display: grid;
+            grid-template-columns: 3fr 1fr;
+            gap: 20px;
+            margin-top: 20px;
+        }
+
+        .content-section {
+            background-color: #fff;
+            border-radius: 8px;
+            box-shadow: 0 2px 5px rgba(0, 0, 0, 0.05);
+            padding: 20px;
+            margin-bottom: 20px;
+        }
+
+        .section-title {
+            font-size: 18px;
+            margin-bottom: 15px;
+            padding-bottom: 10px;
+            border-bottom: 1px solid #eee;
+        }
+
+        .pet-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fill, minmax(200px, 1fr));
+            gap: 20px;
+        }
+
+        .pet-card {
+            border-radius: 8px;
+            overflow: hidden;
+            box-shadow: 0 2px 8px rgba(0, 0, 0, 0.1);
+            transition: transform 0.3s;
+        }
+
+        .pet-card:hover {
+            transform: translateY(-5px);
+        }
+
+        .pet-image {
+            height: 150px;
+            background-color: #f0f0f0;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            color: #999;
+        }
+
+        .pet-info {
+            padding: 10px;
+        }
+
+        .pet-name {
+            font-weight: bold;
+            margin-bottom: 5px;
+        }
+
+        .pet-desc {
+            font-size: 14px;
+            color: #666;
+        }
+
+        /* 侧边栏 */
+        .sidebar-section {
+            background-color: #fff;
+            border-radius: 8px;
+            box-shadow: 0 2px 5px rgba(0, 0, 0, 0.05);
+            padding: 20px;
+            margin-bottom: 20px;
+        }
+
+        .sidebar-list {
+            list-style: none;
+        }
+
+        .sidebar-list li {
+            padding: 10px 0;
+            border-bottom: 1px solid #eee;
+        }
+
+        .sidebar-list li:last-child {
+            border-bottom: none;
+        }
+
+        .sidebar-list a {
+            text-decoration: none;
+            color: #333;
+            transition: color 0.3s;
+        }
+
+        .sidebar-list a:hover {
+            color: #ffeeb6;
+        }
+
+        /* 响应式设计 */
+        @media (max-width: 768px) {
+            .top-nav {
+                flex-direction: column;
+                align-items: flex-start;
+            }
+
+            .nav-links {
+                margin-top: 15px;
+                flex-wrap: wrap;
+            }
+
+            .nav-links li {
+                margin: 5px 10px 5px 0;
+            }
+
+            .user-actions {
+                margin-top: 15px;
+            }
+
+            .main-nav ul {
+                flex-wrap: wrap;
+            }
+
+            .main-nav li {
+                margin: 5px;
+            }
+
+            .main-content {
+                grid-template-columns: 1fr;
+            }
+
+            .footer-content {
+                flex-direction: column;
+            }
+
+            .footer-section {
+                margin-bottom: 20px;
+            }
+        }
+
+    </style>
+</head>
+<body>
+    <!-- 顶部导航栏 -->
+    <header>
+        <div class="container">
+            <div class="top-nav">
+                <div class="logo">pet match</div>
+                <ul class="nav-links">
+                    <li><a href="/pm/homepage">首页</a></li>
+                    <li><a href="/pm/profile">宠物介绍</a></li>
+                    <li><a href="/pm/query">调查问卷</a></li>
+                    <li><a href="#">其他小宠</a></li>
+                    <li><a href="/pm/homepage">宠物服务</a></li>
+                    <li><a href="/pm/homepage">宠物领养</a></li>
+                </ul>
+                <div class="user-actions">
+                    <a href="/pm/register">注册</a>
+                    <a href="/pm/login" class="login-btn">登录</a>
+                </div>
+            </div>
+        </div>
+    </header>
+
+    <div class="container">
+        <!-- 搜索区域 -->
+        <section class="search-section">
+            <div class="search-bar">
+                <input type="text" placeholder="搜索宠物品种、服务或资讯...">
+                <button>搜索</button>
+            </div>
+            <div class="hot-search">
+                <span>热门搜索：</span>
+                <a href="#">泰迪</a>
+                <a href="#">金毛</a>
+                <a href="#">柴犬</a>
+                <a href="#">拉布拉多</a>
+                <a href="#">布偶猫</a>
+            </div>
+
+        </section>
+
+        <!-- 主要内容区域 -->
+        <div class="main-content">
+            <div class="content-left">
+                <!-- 热门宠物推荐 -->
+                <section class="content-section">
+                    <h2 class="section-title">热门宠物推荐</h2>
+                    <div class="pet-grid">
+                        <div class="pet-card">
+                            <div class="pet-image">
+                             <img src="{% static 'pm/image/dog/泰迪犬.jpg' %}">
+                            </div>
+                            <div class="pet-info">
+                                <div class="pet-name">泰迪犬</div>
+                                <div class="pet-desc">聪明活泼，适合家庭饲养</div>
+                            </div>
+                        </div>
+
+                        <div class="pet-card">
+                            <div class="pet-image">
+                           <img src="{% static 'pm/image/cat/𨗴罗猫.jpg' %}" alt="𨗴罗猫">
+                            </div>
+                            <div class="pet-info">
+                                <div class="pet-name">𨗴罗猫</div>
+                                <div class="pet-desc">聪明活泼，黏人亲人</div>
+                            </div>
+                        </div>
+
+                        <div class="pet-card">
+                            <div class="pet-image">
+                            <img src="{% static 'pm/image/dog/金毛.jpg' %}">
+                            </div>
+                            <div class="pet-info">
+                                <div class="pet-name">金毛</div>
+                                <div class="pet-desc">性格温和，聪明友善</div>
+                            </div>
+                        </div>
+
+                        <div class="pet-card">
+                            <div class="pet-image">
+                            <img src="{% static 'pm/image/dog/柯基.jpg' %}">
+                            </div>
+                            <div class="pet-info">
+                                <div class="pet-name">柯基犬</div>
+                                <div class="pet-desc">短腿萌宠，活泼可爱</div>
+                            </div>
+                        </div>
+
+                        <div class="pet-card">
+                            <div class="pet-image">
+                           <img src="{% static 'pm/image/cat/橘猫.jpg' %}" alt="橘猫">
+                            </div>
+                            <div class="pet-info">
+                                <div class="pet-name">橘猫</div>
+                                <div class="pet-desc">脾气温和，贪吃亲人</div>
+                            </div>
+                        </div>
+
+                         <div class="pet-card">
+                            <div class="pet-image">
+                            <img src="{% static 'pm/image/dog/腊肠犬.jpg' %}" alt="腊肠犬">
+                            </div>
+                            <div class="pet-info">
+                                <div class="pet-name">腊肠犬</div>
+                                <div class="pet-desc">活泼忠诚，机灵聪明</div>
+                            </div>
+                        </div>
+
+
+                    </div>
+
+                </section>
+
+            <!-- 侧边栏 -->
+            <div class="content-right">
+                <!-- 宠物服务 -->
+                <section class="sidebar-section">
+                    <h2 class="section-title">宠物服务</h2>
+                    <ul class="sidebar-list">
+                        <li><a href="#">宠物意向问卷 </a></li>
+                        <li><a href="#">宠物美容</a></li>
+                        <li><a href="#">宠物用品</a></li>
+                    </ul>
+                </section>
+
+                <!-- 宠物领养 -->
+                <section class="sidebar-section">
+                    <h2 class="section-title">宠物领养</h2>
+                    <ul class="sidebar-list">
+                        <li><a href="#">领养条件</a></li>
+                        <li><a href="#">领养流程</a></li>
+                    </ul>
+                </section>
+            </div>
+        </div>
+    </div>
+
+</body>
+</html>
